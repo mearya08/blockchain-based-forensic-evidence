@@ -1,0 +1,144 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{#{% extends 'court/courtindex.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="">#}
+{#  <table width="200" border="1">#}
+{#    <tr>#}
+{#      <td><input type="text" name="textfield" id="textfield" required/></td>#}
+{#      <td><input type="submit" name="button" id="button" value="SEARCH" class="btn btn-primary"/></td>#}
+{#    </tr>#}
+{#  </table>#}
+{#  <table  border="1" class="table table-bordered">#}
+{#    <tr>#}
+{#      <th>Sl No:</th>#}
+{#      <th>Date</th>#}
+{#      <th>Place</th>#}
+{#      <th>Crime Name</th>#}
+{#      <th>Section</th>#}
+{#      <th>Police Station</th>#}
+{#      <th>Request</th>#}
+{#    </tr>#}
+{#            {% for i in data %}#}
+{##}
+{#    <tr>#}
+{#      <td>{{ forloop.counter }}</td>#}
+{#      <td>{{ i.date }}</td>#}
+{#      <td>{{ i.CRIME.place }}</td>#}
+{#      <td>{{ i.CRIME.crimename }}</td>#}
+{#      <td>{{ i.CRIME.section }}</td>#}
+{#      <td>{{ i.CRIME.POLICESTATION.name }}</td>#}
+{#        <td>{% if i.status == 'pending' %}#}
+{#            <a href="/myapp/send_request_evidence/{{ i.id }}">Request</a>#}
+{#        {% elif i.status == 'approved' %}#}
+{#            <a href="/myapp/court_view_evidance/{{ i.id }}#tab">View Evidence</a>#}
+{#            {% else %}#}
+{#        {{ i.status  }}#}
+{##}
+{#        {% endif %}</td>#}
+{##}
+{#    </tr>#}
+{#            {% endfor %}#}
+{##}
+{#  </table>#}
+{##}
+{##}
+{##}
+{#</form>#}
+{#</body>#}
+{#{% endblock %}#}
+{##}
+{#</html>#}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+{% extends 'Court/court_index.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="/myapp/court_view_approved_request_post/#tab">
+{% csrf_token %}
+    <table width="200" border="1">
+    <tr>
+        <th>From</th>
+      <td><input type="date" name="textfield" id="textfield" required/></td>
+
+        <th>To</th>
+      <td><input type="date" name="textfield2" id="textfield" required/></td>
+
+      <td><input type="submit" name="button" id="button" value="search" class="btn btn-primary"/></td>
+    </tr>
+  </table>
+  <table  border="1" class="table table-bordered">
+    <tr>
+      <th>Sl No:</th>
+      <th>Date</th>
+      <th>Place</th>
+      <th>Crime Name</th>
+      <th>Section</th>
+      <th>Police Station</th>
+      <th>Evidence</th>
+    </tr>
+            {% for i in data %}
+
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ i.date }}</td>
+      <td>{{ i.CRIME.place }}</td>
+      <td>{{ i.CRIME.crime_name }}</td>
+      <td>{{ i.CRIME.section }}</td>
+      <td>{{ i.CRIME.POLICE.name }}</td>
+        <td> <a href="/myapp/court_view_evidance/{{ i.CRIME.id }}#tab">View Evidence</a></td>
+    </tr>
+      {% endfor %}
+  </table>
+
+
+
+</form>
+</body>
+{% endblock %}
+
+</html>

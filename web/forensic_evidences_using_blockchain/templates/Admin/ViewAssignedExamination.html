@@ -1,0 +1,33 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+{% extends 'Admin/admin_index.html' %}
+{% block body %}
+
+<body>
+<form action="/myapp/viewassignedexamination_post/" method="post"></form>
+<table class="table table-bordered">
+  <tr>
+    <th width="55" scope="col">Sl.No</th>
+    <th width="55" scope="col">Crime No</th>
+    <th width="55" scope="col">Crime Name </th>
+    <th width="55" scope="col">Date </th>
+    <th width="119" scope="col">Staff</th>
+  </tr>
+    {% for i in data %}
+  <tr>
+    <td>&nbsp;{{ forloop.counter }}</td>
+    <td> {{ i.COLLECTION.CRIME.crime_no }}</td>
+    <td> {{ i.COLLECTION.CRIME.crime_name }}</td>
+    <td>&nbsp;{{ i.date }}</td>
+    <td>&nbsp;{{ i.STAFF.name }}</td>
+  </tr>
+    {% endfor %}
+</table>
+</body>
+{% endblock %}
+</html>
+

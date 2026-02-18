@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+{% extends 'Court/court_index.html' %}
+{% block body %}
+<body>
+<form action="" method="post">
+{% csrf_token %}
+<input type="hidden" name="cid" value="{{ id }}">
+<table class="pull-left">
+  <tr>
+    <td><label for="textfield"></label>
+      <input type="text" name="textfield" id="textfield"  placeholder="Search Crime Name" class="form-control" /></td>
+    <td><input type="submit" name="button" id="button" value="Search" class="btn btn-primary"/></td>
+  </tr>
+</table>
+<br>
+<table class="table table-bordered">
+  <tr>
+    <th scope="col">Sl.No</th>
+    <th scope="col">Crime Name</th>
+    <th scope="col">Date</th>
+    <th scope="col">Place</th>
+    <th scope="col">Section</th>
+    <th scope="col">Action</th>
+
+  </tr>
+    {% for i in data %}
+  <tr>
+    <td>&nbsp;{{forloop.counter }}</td>
+    <td>&nbsp;{{ i.crime_name }}</td>
+    <td>&nbsp;{{ i.date }}</td>
+    <td>&nbsp;{{ i.place }}</td>
+    <td>&nbsp;{{ i.section }}</td>
+
+    <td>{% if i.cstatus == "completed" %}<a href="/myapp/sendrequest/{{ i.id }}" class="btn btn-primary">Request</a>{% else %}<button class="btn btn-secondary">Not Applicable</button>{% endif %}</td>
+   
+  </tr>
+    {% endfor %}
+</table>
+</form>
+
+
+</body>
+{% endblock %}
+</html>

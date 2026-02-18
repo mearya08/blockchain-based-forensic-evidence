@@ -1,0 +1,125 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{#{% extends 'Admin/admin_index.html' %}#}
+{#{% block body %}#}
+{##}
+{##}
+{##}
+{##}
+{#<body>#}
+{#<form action="/myapp/assigncollection_post/" method="post">#}
+{#    {% csrf_token %}#}
+{##}
+{#    {% if message %}#}
+{#        <script>#}
+{#            alert("{{ message }}");#}
+{#            window.location.href = "{{ redirect_url }}";#}
+{#        </script>#}
+{#    {% endif %}#}
+{##}
+{#<table class="table table-bordered">#}
+{#    <tr>#}
+{#    <th scope="row">Crime</th>#}
+{#    <td><label for="select"></label>#}
+{#      <select name="select1" id="select">#}
+{#          {% for i in data1 %}#}
+{#          <option value="{{ i.id }}">{{ i.crime_no }}</option>#}
+{#          {% endfor %}#}
+{#      </select></td>#}
+{#  </tr>#}
+{##}
+{#  <tr>#}
+{#    <th scope="row">Staff</th>#}
+{#    <td><label for="select"></label>#}
+{#      <select name="select" id="select">#}
+{#          {% for i in data %}#}
+{#          <option value="{{ i.id }}">{{ i.name }}</option>#}
+{#          {% endfor %}#}
+{#      </select></td>#}
+{#  </tr>#}
+{#  <tr>#}
+{#    <th scope="row">&nbsp;</th>#}
+{#    <td><input type="submit" name="button" id="button" value="Assign" class="btn btn-primary" /></td>#}
+{#  </tr>#}
+{#</table>#}
+{#</form>#}
+{#</body>#}
+{#{% endblock %}#}
+{#</html>#}
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+<script>
+    // Function to handle form submission using AJAX
+    function assignCollection(event) {
+        event.preventDefault();  // Prevent the default form submission
+
+        // Create a FormData object from the form
+        let formData = new FormData(event.target);
+
+        // Make the AJAX request
+        fetch('/myapp/assigncollection_post/', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'error') {
+                // If there is an error (already assigned), show the alert
+                alert(data.message);
+            } else if (data.status === 'success') {
+                // If success, show the success message
+                alert(data.message);
+                window.location.href = "/myapp/viewcrime_get/";  // Optionally redirect
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    }
+</script>
+</head>
+{% extends 'Admin/admin_index.html' %}
+{% block body %}
+<body>
+<form onsubmit="assignCollection(event)">
+    {% csrf_token %}
+
+    <table class="table table-bordered">
+        <tr>
+            <th scope="row">Crime No</th>
+            <td><label for="select1"></label>
+                <select name="select1" id="select1">
+                    {% for i in data1 %}
+                    <option value="{{ i.id }}">{{ i.crime_no }}</option>
+                    {% endfor %}
+                </select>
+            </td>
+        </tr>
+
+        <tr>
+            <th scope="row">Staff</th>
+            <td><label for="select"></label>
+                <select name="select" id="select">
+                    {% for i in data %}
+                    <option value="{{ i.id }}">{{ i.name }}</option>
+                    {% endfor %}
+                </select>
+            </td>
+        </tr>
+
+        <tr>
+            <th scope="row">&nbsp;</th>
+            <td><input type="submit" name="button" id="button" value="Assign" class="btn btn-primary" /></td>
+        </tr>
+    </table>
+</form>
+</body>
+{% endblock %}
+</html>

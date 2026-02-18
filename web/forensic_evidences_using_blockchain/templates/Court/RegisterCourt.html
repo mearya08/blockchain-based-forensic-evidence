@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <title>Register Court</title>
+
+  <!-- Font Awesome CDN for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #2F4F4F, #1C2B2B);
+  color: #f0f4f8;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      max-width: 340px;
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 20px;
+      font-size: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .form-group i {
+      position: absolute;
+      top: 9px;
+      left: 10px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .form-group input[type="text"] {
+      width: 100%;
+      padding: 7px 10px 7px 30px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 13px;
+      height: 34px;
+      box-sizing: border-box;
+    }
+
+    .form-group input[type="text"]:focus {
+      border-color: #2196f3;
+      outline: none;
+    }
+
+    .form-group input[type="submit"] {
+      background-color: #1976d2;
+      color: white;
+      padding: 8px;
+      font-size: 14px;
+      border: none;
+      border-radius: 6px;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .form-group input[type="submit"]:hover {
+      background-color: #1565c0;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+      margin-top: 4px;
+      margin-left: 25px;
+    }
+  </style>
+
+  <script>
+    function validateForm(event) {
+      event.preventDefault();
+
+      let valid = true;
+
+      // Input references
+      let name = document.getElementById("textfield").value.trim();
+      let place = document.getElementById("textfield2").value.trim();
+      let post = document.getElementById("textfield3").value.trim();
+      let pin = document.getElementById("textfield4").value.trim();
+      let district = document.getElementById("textfield5").value.trim();
+      let phone = document.getElementById("textfield6").value.trim();
+      let email = document.getElementById("textfield7").value.trim();
+
+      // Regex
+      let letters = /^[A-Za-z\s]+$/;
+      let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      let phonePattern = /^\d{10}$/;
+      let pinPattern = /^\d{6}$/;
+
+      // Clear all previous errors
+      document.querySelectorAll(".error").forEach(e => e.innerText = "");
+
+      // Name
+      if (!letters.test(name)) {
+        document.getElementById("errName").innerText = "Enter a valid name (letters only)";
+        valid = false;
+      }
+
+      // Place
+      if (!letters.test(place)) {
+        document.getElementById("errPlace").innerText = "Enter a valid place (letters only)";
+        valid = false;
+      }
+
+      // Post
+      if (!letters.test(post)) {
+        document.getElementById("errPost").innerText = "Enter a valid post (letters only)";
+        valid = false;
+      }
+
+      // Pin
+      if (!pinPattern.test(pin)) {
+        document.getElementById("errPin").innerText = "Pincode must be exactly 6 digits";
+        valid = false;
+      }
+
+      // District
+      if (!letters.test(district)) {
+        document.getElementById("errDistrict").innerText = "Enter a valid district (letters only)";
+        valid = false;
+      }
+{#      else if (district.toLowerCase() !== place.toLowerCase()) {#}
+{#        document.getElementById("errDistrict").innerText = "District must be same as Place";#}
+{#        valid = false;#}
+{#      }#}
+
+      // Phone
+      if (!phonePattern.test(phone)) {
+        document.getElementById("errPhone").innerText = "Phone must be 10 digits";
+        valid = false;
+      }
+
+      // Email
+      if (!emailPattern.test(email)) {
+        document.getElementById("errEmail").innerText = "Enter a valid email";
+        valid = false;
+      }
+
+      if (valid) {
+        document.getElementById("form1").submit();
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <form id="form1" name="form1" method="post" action="/myapp/registercourt_post/" onsubmit="validateForm(event)">
+    {% csrf_token %}
+    <h1>Register Court</h1>
+
+    <div class="form-group" >
+      <i class="fa fa-user"></i>
+      <input type="text" name="textfield" id="textfield" placeholder="Name" />
+      <div id="errName" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <i class="fa fa-map-marker-alt"></i>
+      <input type="text" name="textfield2" id="textfield2" placeholder="Place" />
+      <div id="errPlace" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <i class="fa fa-envelope"></i>
+      <input type="text" name="textfield3" id="textfield3" placeholder="Post Office" />
+      <div id="errPost" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <i class="fa fa-map-pin"></i>
+      <input type="text" name="textfield4" id="textfield4" placeholder="Pincode" />
+      <div id="errPin" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <i class="fa fa-city"></i>
+      <input type="text" name="textfield5" id="textfield5" placeholder="District" />
+      <div id="errDistrict" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <i class="fa fa-phone"></i>
+      <input type="text" name="textfield6" id="textfield6" placeholder="Phone" />
+      <div id="errPhone" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <i class="fa fa-envelope-circle-check"></i>
+      <input type="text" name="textfield7" id="textfield7" placeholder="Email" />
+      <div id="errEmail" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <input type="submit" name="button" id="button" value="Register" />
+    </div>
+  </form>
+</body>
+</html>
+

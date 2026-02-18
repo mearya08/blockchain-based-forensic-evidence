@@ -1,0 +1,263 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{##}
+{##}
+{#{% extends 'Admin/admin_index.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#<form action="/myapp/addstaff_post/" method="post" enctype="multipart/form-data">#}
+{#    {% csrf_token %}#}
+{#  <table class="table table-bordered">#}
+{#    <tr>#}
+{#      <th width="134" scope="row">Name</th>#}
+{#      <td width="315"><label for="textfield"></label>#}
+{#      <input type="text" name="textfield" id="textfield" class="form-control" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">Place</th>#}
+{#      <td><label for="textfield2"></label>#}
+{#      <input type="text" name="textfield2" id="textfield2" class="form-control" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">Post Office</th>#}
+{#      <td><label for="textfield3"></label>#}
+{#      <input type="text" name="textfield3" id="textfield3" class="form-control" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">Pincode</th>#}
+{#      <td><label for="textfield4"></label>#}
+{#      <input type="text" name="textfield4" id="textfield4" class="form-control" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">Phone</th>#}
+{#      <td><label for="textfield5"></label>#}
+{#      <input type="text" name="textfield5" id="textfield5" class="form-control" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">Email</th>#}
+{#      <td><label for="textfield6"></label>#}
+{#      <input type="text" name="textfield6" id="textfield6" class="form-control"/></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">Gender</th>#}
+{#      <td><p>#}
+{#        <label>#}
+{#          <input type="radio" name="RadioGroup1" value="Male" id="RadioGroup1_0" />#}
+{#          Male</label>#}
+{#        <br />#}
+{#        <label>#}
+{#          <input type="radio" name="RadioGroup1" value="Female" id="RadioGroup1_1" />#}
+{#          Female</label>#}
+{#        <br />#}
+{#        <label>#}
+{#          <input type="radio" name="RadioGroup1" value="Others" id="RadioGroup1_1" />#}
+{#          Others</label>#}
+{#        <br />#}
+{#      </p></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">Qualification</th>#}
+{#      <td><label for="textfield7"></label>#}
+{#      <input type="text" name="textfield7" id="textfield7"  class="form-control"/></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">Aadhar No</th>#}
+{#      <td><label for="textfield8"></label>#}
+{#      <input type="text" name="textfield8" id="textfield8" class="form-control" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">Photo</th>#}
+{#      <td><label for="fileField"></label>#}
+{#      <input type="file" name="fileField" id="fileField" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">&nbsp;</th>#}
+{#      <td><input type="submit" name="button" id="button" value="Add" class="btn btn-primary"/></td>#}
+{#    </tr>#}
+{#  </table>#}
+{#</form>#}
+{##}
+{#</body>#}
+{##}
+{#{% endblock %}#}
+{#</html>#}
+{##}
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Add Staff Form</title>
+</head>
+
+{% extends 'Admin/admin_index.html' %}
+{% block body %}
+<body>
+<form action="/myapp/addstaff_post/" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+  <table class="table table-bordered">
+    <tr>
+      <th>Name</th>
+      <td>
+        <input type="text" name="textfield" id="textfield" class="form-control" />
+        <div id="name_error" style="color:red;"></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Place</th>
+      <td>
+        <input type="text" name="textfield2" id="textfield2" class="form-control" />
+        <div id="place_error" style="color:red;"></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Post Office</th>
+      <td>
+        <input type="text" name="textfield3" id="textfield3" class="form-control" />
+        <div id="post_error" style="color:red;"></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Pincode</th>
+      <td>
+        <input type="text" name="textfield4" id="textfield4" class="form-control" />
+        <div id="pincode_error" style="color:red;"></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Phone</th>
+      <td>
+        <input type="text" name="textfield5" id="textfield5" class="form-control" />
+        <div id="phone_error" style="color:red;"></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Email</th>
+      <td>
+        <input type="text" name="textfield6" id="textfield6" class="form-control"/>
+        <div id="email_error" style="color:red;"></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Gender</th>
+      <td>
+        <label><input type="radio" name="RadioGroup1" value="Male" /> Male</label><br/>
+        <label><input type="radio" name="RadioGroup1" value="Female" /> Female</label><br/>
+        <label><input type="radio" name="RadioGroup1" value="Others" /> Others</label>
+      </td>
+    </tr>
+    <tr>
+      <th>Qualification</th>
+      <td>
+        <input type="text" name="textfield7" id="textfield7" class="form-control"/>
+        <div id="qualification_error" style="color:red;"></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Aadhar No</th>
+      <td>
+        <input type="text" name="textfield8" id="textfield8" class="form-control" />
+        <div id="aadhar_error" style="color:red;"></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Photo</th>
+      <td>
+        <input type="file" name="fileField" id="fileField" />
+      </td>
+    </tr>
+    <tr>
+      <th>&nbsp;</th>
+      <td>
+        <input type="submit" name="button" id="button" value="Add" class="btn btn-primary"/>
+      </td>
+    </tr>
+  </table>
+</form>
+
+<script>
+document.querySelector('form').addEventListener('submit', function(e) {
+    let isValid = true;
+
+    const name = document.getElementById('textfield').value.trim();
+    const place = document.getElementById('textfield2').value.trim();
+    const post = document.getElementById('textfield3').value.trim();
+    const pincode = document.getElementById('textfield4').value.trim();
+    const phone = document.getElementById('textfield5').value.trim();
+    const email = document.getElementById('textfield6').value.trim();
+    const qualification = document.getElementById('textfield7').value.trim();
+    const aadhar = document.getElementById('textfield8').value.trim();
+
+    // Clear previous errors
+    document.getElementById('name_error').innerText = '';
+    document.getElementById('place_error').innerText = '';
+    document.getElementById('post_error').innerText = '';
+    document.getElementById('pincode_error').innerText = '';
+    document.getElementById('phone_error').innerText = '';
+    document.getElementById('email_error').innerText = '';
+    document.getElementById('qualification_error').innerText = '';
+    document.getElementById('aadhar_error').innerText = '';
+
+    const lettersOnly = /^[A-Za-z ]+$/;
+    const phonePattern = /^[0-9]{10}$/;
+    const pincodePattern = /^[0-9]{6}$/;
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/;
+    const aadharPattern = /^[0-9]{12}$/;
+    const qualificationPattern = /^[A-Za-z0-9\s]+$/;
+
+    if (!lettersOnly.test(name)) {
+        document.getElementById('name_error').innerText = 'Name should contain only letters';
+        isValid = false;
+    }
+
+    if (!lettersOnly.test(place)) {
+        document.getElementById('place_error').innerText = 'Place should contain only letters';
+        isValid = false;
+    }
+
+    if (!lettersOnly.test(post)) {
+        document.getElementById('post_error').innerText = 'Post Office should contain only letters';
+        isValid = false;
+    }
+
+    if (!pincodePattern.test(pincode)) {
+        document.getElementById('pincode_error').innerText = 'Pincode must be exactly 6 digits';
+        isValid = false;
+    }
+
+    if (!phonePattern.test(phone)) {
+        document.getElementById('phone_error').innerText = 'Phone should be exactly 10 digits';
+        isValid = false;
+    }
+
+    if (!emailPattern.test(email)) {
+        document.getElementById('email_error').innerText = 'Enter a valid email (e.g., user@example.com)';
+        isValid = false;
+    }
+
+    if (!qualificationPattern.test(qualification)) {
+        document.getElementById('qualification_error').innerText = 'Qualification should contain only letters and numbers';
+        isValid = false;
+    }
+
+    if (!aadharPattern.test(aadhar)) {
+        document.getElementById('aadhar_error').innerText = 'Aadhar should be exactly 12 digits';
+        isValid = false;
+    }
+
+    if (!isValid) {
+        e.preventDefault();
+    }
+});
+</script>
+
+</body>
+{% endblock %}
+</html>

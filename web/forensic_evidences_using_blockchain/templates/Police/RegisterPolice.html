@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Police Sign-Up</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #2F4F4F;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      max-width: 360px;
+      width: 100%;
+    }
+
+    h2 {
+      text-align: center;
+      color: #0d47a1;
+      margin-bottom: 20px;
+      font-size: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .form-group i {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .form-group input[type="text"] {
+      width: 100%;
+      padding: 7px 10px 7px 30px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 13px;
+      height: 34px;
+      box-sizing: border-box;
+    }
+
+    .form-group input[type="text"]:focus {
+      border-color: #2196f3;
+      outline: none;
+    }
+
+    .form-group input[type="submit"] {
+      background-color: #1976d2;
+      color: white;
+      padding: 8px;
+      font-size: 14px;
+      border: none;
+      border-radius: 6px;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .form-group input[type="submit"]:hover {
+      background-color: #1565c0;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+      margin-top: 4px;
+      margin-left: 28px;
+    }
+  </style>
+</head>
+
+<body>
+  <form id="policeForm" method="post" action="/myapp/registerpolice_post/">
+    {% csrf_token %}
+    <h2>Police Sign-Up</h2>
+
+    <div class="form-group">
+      <i class="fa fa-user"></i>
+      <input type="text" name="name" id="name" placeholder="Name" />
+      <div id="nameError" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <i class="fa fa-location-dot"></i>
+      <input type="text" name="place" id="place" placeholder="Place" />
+      <div id="placeError" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <i class="fa fa-building"></i>
+      <input type="text" name="post_office" id="post_office" placeholder="Post Office" />
+      <div id="postError" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <i class="fa fa-map-pin"></i>
+      <input type="text" name="pincode" id="pincode" placeholder="Pincode" />
+      <div id="pincodeError" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <i class="fa fa-city"></i>
+      <input type="text" name="district" id="district" placeholder="District" />
+      <div id="districtError" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <i class="fa fa-flag"></i>
+      <input type="text" name="state" id="state" placeholder="State" />
+      <div id="stateError" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <i class="fa fa-phone"></i>
+      <input type="text" name="phone" id="phone" placeholder="Phone" />
+      <div id="phoneError" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <i class="fa fa-envelope"></i>
+      <input type="text" name="email" id="email" placeholder="Email" />
+      <div id="emailError" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <i class="fa fa-user-shield"></i>
+      <input type="text" name="position" id="position" placeholder="Position" />
+      <div id="positionError" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <input type="submit" value="Register" />
+    </div>
+  </form>
+
+  <script>
+    document.getElementById("policeForm").addEventListener("submit", function (e) {
+      let valid = true;
+
+      function setError(id, message) {
+        document.getElementById(id).innerText = message;
+        valid = false;
+      }
+
+      function clearError(id) {
+        document.getElementById(id).innerText = "";
+      }
+
+      const name = document.getElementById("name").value.trim();
+      const place = document.getElementById("place").value.trim();
+      const post = document.getElementById("post_office").value.trim();
+      const pincode = document.getElementById("pincode").value.trim();
+      const district = document.getElementById("district").value.trim();
+      const state = document.getElementById("state").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const position = document.getElementById("position").value.trim();
+
+      // Clear all previous errors
+      ["nameError", "placeError", "postError", "pincodeError", "districtError", "stateError", "phoneError", "emailError", "positionError"]
+        .forEach(clearError);
+
+      const letterRegex = /^[A-Za-z\s]+$/;
+      const digitRegex = /^\d+$/;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!letterRegex.test(name)) setError("nameError", "Name should contain only letters.");
+      if (!letterRegex.test(place)) setError("placeError", "Place should contain only letters.");
+      if (!letterRegex.test(district)) setError("districtError", "District should contain only letters.");
+      if (!letterRegex.test(state)) setError("stateError", "State should contain only letters.");
+      if (!letterRegex.test(position)) setError("positionError", "Position should contain only letters.");
+      if (post.length < 2) setError("postError", "Post Office is required.");
+      if (!digitRegex.test(pincode) || pincode.length !== 6) setError("pincodeError", "Pincode must be 6 digits.");
+      if (!digitRegex.test(phone) || phone.length !== 10) setError("phoneError", "Phone must be 10 digits.");
+      if (!emailRegex.test(email)) setError("emailError", "Enter a valid email address.");
+
+      if (!valid) e.preventDefault();
+    });
+  </script>
+</body>
+</html>

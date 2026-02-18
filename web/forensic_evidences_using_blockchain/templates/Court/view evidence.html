@@ -1,0 +1,54 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+{% extends 'Court/court_index.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="">
+    <table width="200" border="1">
+    <tr>
+        <th>From</th>
+      <td><input type="date" name="textfield" id="textfield" required/></td>
+
+        <th>To</th>
+      <td><input type="date" name="textfield2" id="textfield" required/></td>
+
+      <td><input type="submit" name="button" id="button" value="search" class="btn btn-primary"/></td>
+    </tr>
+  </table>
+<br>
+  <table class="table table-bordered" border="1">
+    <tr>
+      <th width="33">SlNo</th>
+      <th style="width: 10%">Date</th>
+      <th width="33">Time</th>
+      <th width="33">Case Id</th>
+      <th width="93">Title</th>
+      <th width="176">Description</th>
+      <th width="143">Photo</th>
+      <th width="143">Place</th>
+    </tr>
+      {% for i in data %}
+    <tr>
+      <td>&nbsp;{{ forloop.counter }}</td>
+      <td>&nbsp;{{ i.date_entrya }}</td>
+      <td>&nbsp;{{ i.timea }}</td>
+      <td>&nbsp;{{ i.caseida }}</td>
+      <td>{{ i.titlea }}</td>
+      <td>{{ i.descriptiona }}</td>
+        <td><a href="{{ i.filenamea }}">View File</a> </td>
+{#      <td><img src="{{ i.filenamea }}" width="90" height="90"></td>#}
+      <td>{{ i.placea }}</td>
+    </tr>
+      {% endfor %}
+  </table>
+
+  <p>&nbsp;</p>
+</form>
+</body>
+{% endblock %}
+
+</html>
